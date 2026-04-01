@@ -1,0 +1,11 @@
+.next
+node_modules
+coverage
+dist
+*.log
+storage/sessions.json
+storage/users.json
+storage/groups.json
+storage/runtime.json
+versions/**/node_modules
+versions/**/.next
