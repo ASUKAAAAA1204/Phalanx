@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getCurrentSessionUser, issueAccessKeyForUser } from "@/lib/auth/store";
+import { invitePayloadSchema } from "@/lib/api/schemas";
 
 export async function POST(request: NextRequest) {
   const sessionUser = await getCurrentSessionUser();
@@ -7,20 +8,16 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Only administrators can issue access keys." }, { status: 403 });
   }
 
-  const body = (await request.json()) as {
-    username?: string;
-    displayName?: string;
-    role?: "admin" | "member";
-  };
+  const parsed = invitePayloadSchema.safeParse(await request.json());
 
-  if (!body.username) {
-    return NextResponse.json({ error: "Username is required." }, { status: 400 });
+  if (!parsed.success) {
+    return NextResponse.json({ error: "Invalid invite payload." }, { status: 400 });
   }
 
   const issued = await issueAccessKeyForUser({
-    username: body.username,
-    displayName: body.displayName,
-    role: body.role ?? "member"
+    username: parsed.data.username,
+    displayName: parsed.data.displayName,
+    role: parsed.data.role
   });
 
   return NextResponse.json(issued);

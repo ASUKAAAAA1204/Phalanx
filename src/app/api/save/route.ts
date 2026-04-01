@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getCurrentSessionUser } from "@/lib/auth/store";
 import { getAppState } from "@/lib/app-state";
+import { savePayloadSchema } from "@/lib/api/schemas";
 import { formatHistoryTimestamp, normalizeSpine } from "@/lib/spine/format";
 import { writeSpine } from "@/lib/spine/store";
 import { SpineData } from "@/lib/spine/types";
@@ -11,12 +12,12 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "You must sign in before saving." }, { status: 401 });
   }
 
-  const body = (await request.json()) as { spine?: SpineData };
-  if (!body.spine) {
-    return NextResponse.json({ error: "Missing spine payload." }, { status: 400 });
+  const parsed = savePayloadSchema.safeParse(await request.json());
+  if (!parsed.success) {
+    return NextResponse.json({ error: "Invalid save payload." }, { status: 400 });
   }
 
-  const normalized = normalizeSpine(body.spine);
+  const normalized = normalizeSpine(parsed.data.spine as unknown as SpineData);
   const now = new Date().toISOString();
   normalized.lastModified = now;
   normalized.history = [
