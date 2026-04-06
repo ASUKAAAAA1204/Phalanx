@@ -1,8 +1,5 @@
-import { getAppState } from "@/lib/app-state";
-import { WorkspaceShell } from "@/components/workspace/workspace-shell";
+﻿import { ContestAssistantShell } from "@/components/contest-assistant/contest-assistant-shell";
 
-export default async function HomePage() {
-  const initialState = await getAppState();
-
-  return <WorkspaceShell initialState={initialState} />;
+export default function HomePage() {
+  return <ContestAssistantShell />;
 }

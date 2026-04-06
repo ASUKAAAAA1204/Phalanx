@@ -1,0 +1,7 @@
+﻿node_modules
+.next
+.git
+versions
+storage/shared-files
+backend/__pycache__
+backend/app/__pycache__

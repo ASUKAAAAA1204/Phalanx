@@ -7,5 +7,10 @@ storage/sessions.json
 storage/users.json
 storage/groups.json
 storage/runtime.json
+storage/bootstrap-admin.json
+storage/spine-index.json
+storage/group-files.json
+storage/spines/
+storage/shared-files/
 versions/**/node_modules
 versions/**/.next

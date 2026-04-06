@@ -1,34 +1,15 @@
-import type { Metadata } from "next";
-import { Noto_Sans_SC, Rajdhani } from "next/font/google";
+﻿import type { Metadata } from "next";
 import "./globals.css";
 
-const displayFont = Rajdhani({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-display"
-});
-
-const bodyFont = Noto_Sans_SC({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-body"
-});
-
 export const metadata: Metadata = {
-  title: "Phalanx | AI Contest Assistant",
-  description: "Single-file spine driven AI contest platform with strict serial flow and manual control."
+  title: "AI参赛助手 Web平台",
+  description: "单文件 contest_main.md 驱动的生产级 AI 参赛工作台。"
 };
 
-export default function RootLayout({
-  children
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="zh-CN">
-      <body className={`${displayFont.variable} ${bodyFont.variable} bg-phalanx-bg font-body text-white`}>
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
