@@ -1,7 +1,14 @@
-﻿node_modules
+node_modules
 .next
 .git
 versions
 storage/shared-files
 backend/__pycache__
 backend/app/__pycache__
+
+.env
+.env.*
+!.env.example
+storage/
+**/__pycache__/
+**/*.pyc

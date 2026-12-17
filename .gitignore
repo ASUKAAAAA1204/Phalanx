@@ -14,3 +14,14 @@ storage/spines/
 storage/shared-files/
 versions/**/node_modules
 versions/**/.next
+
+# Local Python artifacts and credentials
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.local
+
+
+.env.*
+!.env.example
