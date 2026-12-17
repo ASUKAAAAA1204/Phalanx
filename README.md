@@ -31,6 +31,8 @@ docker compose up --build
 
 另开终端执行 `Invoke-RestMethod http://localhost:8000/health`，期望返回 `message: ok`。这只验证后端服务，不代表外部模型已经连通。用 `docker compose down` 停止服务。
 
+前端只在构建时接收公开的 `NEXT_PUBLIC_API_BASE_URL` 参数，不读取后端密钥。更改该构建参数后请重新构建前端。若本机只提供独立的 `docker-compose` 命令，可用它替代 `docker compose`。
+
 ## 开发检查
 
 前端在根目录运行 `npm ci` 和 `npm run typecheck`。后端依赖在 [requirements.txt](backend/requirements.txt)，配置读取见 [settings.py](backend/app/settings.py)。若保存失败，先检查 [挂载目录](docker-compose.yml) 的写权限和 [存储实现](backend/app/storage.py)。

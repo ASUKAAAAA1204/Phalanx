@@ -1,9 +1,10 @@
-﻿FROM node:20-alpine AS builder
+FROM node:20-alpine AS builder
 
 WORKDIR /app
-COPY package.json ./
-RUN npm install
+COPY package.json package-lock.json ./
+RUN npm ci
 COPY . .
+ARG NEXT_PUBLIC_API_BASE_URL=http://localhost:8000/api
 RUN npm run build
 
 FROM node:20-alpine AS runner
